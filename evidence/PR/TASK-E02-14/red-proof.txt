@@ -1,0 +1,32 @@
+TASK-E02-14 red proof — 2026-12-16T13:13:09Z
+command: cargo test --test e02_14
+
+   Compiling vynamp_player v0.1.0 (D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.21s
+     Running tests\e02_14.rs (target\debug\deps\e02_14-0175381868e25e97.exe)
+
+running 2 tests
+test every_storage_key_has_preference_schema ... FAILED
+test every_mvp_control_and_action_has_three_interaction_scripts ... FAILED
+
+failures:
+
+---- every_storage_key_has_preference_schema stdout ----
+
+thread 'every_storage_key_has_preference_schema' (27976) panicked at tests\e02_14.rs:10:9:
+inventory file D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14\docs/e02-14/inventario.json must be readable: O sistema não pode encontrar o caminho especificado. (os error 3)
+
+---- every_mvp_control_and_action_has_three_interaction_scripts stdout ----
+
+thread 'every_mvp_control_and_action_has_three_interaction_scripts' (27660) panicked at tests\e02_14.rs:10:9:
+inventory file D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14\docs/e02-14/inventario.json must be readable: O sistema não pode encontrar o caminho especificado. (os error 3)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_mvp_control_and_action_has_three_interaction_scripts
+    every_storage_key_has_preference_schema
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test e02_14`
