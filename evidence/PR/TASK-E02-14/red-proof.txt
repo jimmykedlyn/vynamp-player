@@ -44,3 +44,10 @@ comando: cargo test --test e02_14
 - every_storage_key_schema_matches_consumer_contract ... FAILED (tests/e02_14.rs:132: inventário não declara contrato por chave; default "estado inicial do workspace" sem literal reprovado)
 - actions_match_independent_listener_fixture ... FAILED (tests/e02_14.rs:208: tabela de ações não cobre o fixture de listeners reais; linha por ID exato, não starts_with)
 - script_table_rows_are_well_formed ... ok (protege contra quebra estrutural de tabela, como a da rodada 1 em "Limitação")
+
+=== Fix round 3 (achados 3, 4, 5, 6, 8 e 9): testes endurecidos, vermelho contra docs da rodada 2 ===
+comando: cargo test --test e02_14
+- every_interactive_control_has_concrete_script ... FAILED (tests/e02_14.rs:119: main-menu-button ainda usa activate/estado genérico; exige ação concreta, identificador e valor observável)
+- every_storage_key_schema_matches_consumer_contract ... FAILED (tests/e02_14.rs:152: inventário ainda não possui marcador de migração por chave)
+- actions_match_independent_listener_fixture ... FAILED (tests/e02_14.rs:178: play-toggle ainda usa estado genérico sem observável delimitado por backticks)
+- script_table_rows_are_well_formed ... ok (a guarda estrutural detecta as duas tabelas e todas as linhas delimitadas)

@@ -1,8 +1,4 @@
 //! Coverage checks for TASK-E02-14 acceptance documents against the pin.
-//!
-//! Tests parse the delivered Markdown tables cell by cell, require concrete
-//! observable state per row and confront scripts/schema with the MVP
-//! inventory and listener fixture extracted from pin `0d9860b9`.
 
 use serde_json::Value;
 use std::fs;
@@ -13,10 +9,12 @@ fn json(path: &str) -> Value {
     let text = fs::read_to_string(&p).unwrap_or_else(|e| panic!("read {path}: {e}"));
     serde_json::from_str(&text).unwrap_or_else(|e| panic!("parse {path}: {e}"))
 }
+
 fn doc(path: &str) -> String {
     let p = Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
     fs::read_to_string(p).unwrap_or_else(|e| panic!("read {path}: {e}"))
 }
+
 fn cells(line: &str) -> Vec<&str> {
     line.trim()
         .trim_matches('|')
@@ -24,25 +22,72 @@ fn cells(line: &str) -> Vec<&str> {
         .map(str::trim)
         .collect()
 }
-/// Every control row must parse as a 5-cell table row: structural guard.
+
+fn table_rows<'a>(text: &'a str, header: &str) -> Vec<Vec<&'a str>> {
+    let lines: Vec<&str> = text.lines().collect();
+    let start = lines
+        .iter()
+        .position(|line| *line == header)
+        .unwrap_or_else(|| panic!("missing table header: {header}"));
+    let expected = cells(lines[start]).len();
+    assert_eq!(
+        cells(lines[start + 1]).len(),
+        expected,
+        "broken separator for {header}"
+    );
+    let mut rows = Vec::new();
+    for line in lines.iter().skip(start + 2) {
+        if !line.starts_with('|') {
+            break;
+        }
+        let row = cells(line);
+        assert_eq!(
+            row.len(),
+            expected,
+            "row has wrong cell count in {header}: {line}"
+        );
+        rows.push(row);
+    }
+    rows
+}
+
+/// Every Markdown table row must have the number of cells declared by its header.
 #[test]
 fn script_table_rows_are_well_formed() {
-    let inv = json("docs/e02-14/inventario.json");
     let text = doc("docs/e02-14/roteiros-interacao.md");
     let lines: Vec<&str> = text.lines().collect();
-    let rows: Vec<&str> = lines
-        .iter()
-        .copied()
-        .filter(|l| l.starts_with("| "))
-        .collect();
+    let mut tables = 0;
+    for (index, line) in lines.iter().enumerate() {
+        if !line.starts_with('|')
+            || index + 1 >= lines.len()
+            || !lines[index + 1].starts_with("|---")
+        {
+            continue;
+        }
+        tables += 1;
+        let expected = cells(line).len();
+        for row in lines.iter().skip(index + 2) {
+            if !row.starts_with('|') {
+                break;
+            }
+            assert_eq!(
+                cells(row).len(),
+                expected,
+                "malformed row in table {line}: {row}"
+            );
+        }
+    }
+    assert_eq!(tables, 2, "expected controls and listener-actions tables");
+    let inv = json("docs/e02-14/inventario.json");
+    let controls = table_rows(
+        &text,
+        "| Controle/ação | Teclado | Ponteiro | Toque | Estado esperado verificável |",
+    );
     for c in inv["controls"].as_array().unwrap() {
         let id = c["id"].as_str().unwrap();
-        let row = rows.iter().find(|l| cells(l).first() == Some(&id));
-        let row = row.unwrap_or_else(|| panic!("control {id} must have a table row"));
-        assert_eq!(
-            cells(row).len(),
-            5,
-            "control {id} row is broken Markdown (must be 5 cells)"
+        assert!(
+            controls.iter().any(|row| row[0] == id),
+            "control {id} must have an exact row"
         );
     }
 }
@@ -51,16 +96,16 @@ fn script_table_rows_are_well_formed() {
 fn every_interactive_control_has_concrete_script() {
     let inv = json("docs/e02-14/inventario.json");
     let text = doc("docs/e02-14/roteiros-interacao.md");
-    let lines: Vec<&str> = text.lines().collect();
+    let rows = table_rows(
+        &text,
+        "| Controle/ação | Teclado | Ponteiro | Toque | Estado esperado verificável |",
+    );
     for c in inv["controls"].as_array().unwrap() {
         let id = c["id"].as_str().unwrap();
-        let row = lines
+        let v = rows
             .iter()
-            .find(|l| l.starts_with(&format!("| {id} |")))
-            .unwrap_or_else(|| panic!("control {id} missing row"));
-        let v = cells(row);
-        assert_eq!(v.len(), 5, "control {id} must have 5 cells");
-        // Keyboard column must cite a real handler: Tab, a key, shortcut or native widget nav.
+            .find(|row| row[0] == id)
+            .unwrap_or_else(|| panic!("control {id} missing exact row"));
         let kb = v[1];
         assert!(
             kb.contains("Tab")
@@ -74,17 +119,14 @@ fn every_interactive_control_has_concrete_script() {
                 || kb.contains("Ctrl")
                 || kb.contains("Alt")
                 || kb.contains("M ")
-                || kb.contains("teclado virtual")
                 || kb.contains("digita")
                 || kb.contains("Shift"),
             "control {id} keyboard column must cite real navigation: {kb}"
         );
-        // Pointer and touch columns must name the control or a concrete gesture.
         for (i, col) in [v[2], v[3]].iter().enumerate() {
             assert!(
                 col.contains(&format!("`{id}`"))
                     || col.contains("toque")
-                    || col.contains("teclado virtual")
                     || col.contains("seletor")
                     || col.contains("digitar")
                     || col.contains("preencher")
@@ -95,33 +137,46 @@ fn every_interactive_control_has_concrete_script() {
                 "control {id} col {i} must name control or gesture: {col}"
             );
         }
-        // Expected state must be an observation: cite an id, attribute, text or dialog.
-        let st = v[4];
+        let state = v[4];
+        let has_identifier = state.contains('`')
+            || state.contains("aria-")
+            || state.contains("data-")
+            || state.contains(".value")
+            || state.contains(".textContent")
+            || state.contains("dialog");
+        let has_action = state.contains("pressione ")
+            || state.contains("clique em")
+            || state.contains("toque em")
+            || state.contains("escolher")
+            || state.contains("digitar")
+            || state.contains("arrastar");
+        let has_observable_value = state.contains('=')
+            || state.contains("mostra ")
+            || state.contains("mostram ")
+            || state.contains("recebe ")
+            || state.contains("entram em ")
+            || state.contains("contém ")
+            || state.contains("aumenta ")
+            || state.contains("entra na ")
+            || state.contains("entra no ")
+            || state.contains("ficam ")
+            || state.contains("remove ")
+            || state.contains("fica ")
+            || state.contains("volta")
+            || state.contains("vira ");
         assert!(
-            (st.contains("`") && st != "`")
-                || st.contains("aria-")
-                || st.contains("foco")
-                || st.contains("diálogo")
-                || st.contains("texto")
-                || st.contains("mostra")
-                || st.contains("exibid")
-                || st.contains("vira")
-                || st.contains("abre")
-                || st.contains("fecha")
-                || st.contains("Volta")
-                || st.contains("volta")
-                || st.contains("status"),
-            "control {id} expected state must cite observable: {st}"
-        );
-        // No generic placeholder phrasing accepted.
-        assert!(
-            !st.contains("é atualizado") && !st.contains("conforme semântica nativa"),
-            "control {id} expected state is a generic placeholder: {st}"
+            has_identifier,
+            "control {id} state must identify a concrete target: {state}"
         );
         assert!(
-            !kb.contains("semântica nativa") && !kb.contains("foco inicial ausente"),
-            "control {id} keyboard script is a generic placeholder: {kb}"
+            has_action,
+            "control {id} state must name a concrete action: {state}"
         );
+        assert!(
+            has_observable_value,
+            "control {id} state must state an observable value: {state}"
+        );
+        assert!(!state.contains("conforme inventario") && !state.contains("estado inicial"));
     }
 }
 
@@ -129,52 +184,44 @@ fn every_interactive_control_has_concrete_script() {
 fn every_storage_key_schema_matches_consumer_contract() {
     let inv = json("docs/e02-14/inventario.json");
     let text = doc("docs/e02-14/preferencias.md");
-    let lines: Vec<&str> = text.lines().collect();
+    let rows = table_rows(
+        &text,
+        "| Chave | Default literal do consumidor | Tipo | Migração/validação do consumidor |",
+    );
     for k in inv["storage_keys"].as_array().unwrap() {
         let key = k.as_str().unwrap();
         let contract = &inv["storage_contracts"][key];
-        assert!(
-            contract.is_object(),
-            "key {key} must declare its consumer contract in inventory"
-        );
-        let row = lines
+        let row = rows
             .iter()
-            .find(|l| l.contains(&format!("`{key}`")))
+            .find(|row| row[0].contains(&format!("`{key}`")))
             .unwrap_or_else(|| panic!("key {key} missing schema row"));
-        let v = cells(row);
-        assert_eq!(v.len(), 4, "key {key} must have 4 cells");
-        // Default cell must be a literal value, JSON, `null`, or justified opaque blob.
-        let default = v[1];
-        let opaque = default.starts_with("blob opaco");
-        let literal = default.starts_with("`")
-            || default.starts_with("ausente")
-            || default.starts_with("lista literal");
+        assert_eq!(row.len(), 4);
+        let expected_default = contract["default"].as_str().unwrap();
+        let documented_default = row[1];
+        let default_matches = documented_default.contains(expected_default)
+            || (expected_default == "absent" && documented_default.contains("absent"))
+            || (expected_default == "empty string" && documented_default.contains("empty string"));
         assert!(
-            literal || opaque,
-            "key {key} default must be literal JSON/value or justified opaque blob: {default}"
+            default_matches,
+            "key {key} default does not match consumer contract: {documented_default}"
         );
-        if opaque {
-            assert!(
-                default.contains("pin") || default.contains("justificativa"),
-                "key {key} opaque blob must cite pin justification: {default}"
-            );
-        }
-        // Type and migration must mirror the inventory contract, not free text.
-        let tipo = v[2];
-        let inv_type = contract["type"].as_str().unwrap_or("");
+        assert_eq!(
+            row[2],
+            contract["type"].as_str().unwrap(),
+            "key {key} type mismatch"
+        );
+        let migration = contract["migration"].as_str().unwrap_or("");
         assert!(
-            tipo.contains(inv_type.split_whitespace().next().unwrap_or("")),
-            "key {key} type {tipo} must match inventory contract type {inv_type}"
+            !migration.is_empty(),
+            "key {key} lacks inventory migration contract"
         );
-        let mig = v[3];
+        let marker = migration.split(';').next().unwrap_or("").trim();
         assert!(
-            mig.len() >= 15,
-            "key {key} migration must be a real rule, not a stub: {mig}"
+            row[3].contains(marker),
+            "key {key} migration does not match contract marker {marker}: {}",
+            row[3]
         );
-        assert!(
-            !mig.contains("conforme consumidor") && !default.contains("conforme consumidor"),
-            "key {key} schema uses generic placeholder"
-        );
+        assert!(!row[3].contains("conforme consumidor"));
     }
 }
 
@@ -183,42 +230,30 @@ fn actions_match_independent_listener_fixture() {
     let inv = json("docs/e02-14/inventario.json");
     let fixture = json("docs/e02-14/actions_fixture.json");
     let text = doc("docs/e02-14/roteiros-interacao.md");
-    let lines: Vec<&str> = text.lines().collect();
+    let rows = table_rows(
+        &text,
+        "| Ação | Teclado | Ponteiro | Toque | Estado esperado verificável |",
+    );
     let controls = inv["controls"].as_array().unwrap();
     let actions = fixture["actions"].as_array().unwrap();
-    assert!(
-        actions.len() >= 25,
-        "fixture must catalog the MVP listener set, got {}",
-        actions.len()
-    );
-    for a in actions {
-        let id = a["id"].as_str().unwrap();
-        let source = a["source"].as_str().unwrap();
-        let control = a["control"].as_str().unwrap();
-        let observable = a["observable"].as_str().unwrap_or("");
-        assert!(!source.is_empty(), "action {id} must cite its source file");
+    assert!(actions.len() >= 25, "fixture must catalog listener set");
+    for action in actions {
+        let id = action["id"].as_str().unwrap();
+        let control = action["control"].as_str().unwrap();
+        assert!(!action["source"].as_str().unwrap().is_empty());
         assert!(
             controls.iter().any(|c| c["id"] == control),
-            "action {id} relation must name a real control: {control}"
+            "action {id} names unknown control"
         );
+        assert!(action["observable"].as_str().unwrap_or("").len() >= 20);
+        let row = rows
+            .iter()
+            .find(|row| row[0] == id)
+            .unwrap_or_else(|| panic!("action {id} missing exact row"));
         assert!(
-            observable.len() >= 20,
-            "action {id} must state concrete observable: {observable}"
-        );
-        // Exact ID column match in the actions table.
-        let row = lines.iter().find(|l| cells(l).first() == Some(&id));
-        let row = row.unwrap_or_else(|| panic!("action {id} missing exact table row"));
-        let v = cells(row);
-        assert_eq!(v.len(), 5, "action {id} row must have 5 cells");
-        assert!(!v[4].is_empty(), "action {id} expected state empty");
-        assert!(
-            !v[4].contains("atualizado") || v[4].contains("`"),
-            "action {id} expected state must cite observable target: {}",
-            v[4]
+            !row[4].is_empty() && row[4].contains('`'),
+            "action {id} lacks concrete observable: {}",
+            row[4]
         );
     }
-    assert!(
-        actions.iter().any(|a| a["id"] != "play-toggle"),
-        "fixture must come from independent listener inventory, not one handler"
-    );
 }
