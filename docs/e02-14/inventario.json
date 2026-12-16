@@ -306,6 +306,11 @@
       "id": "dsp-enabled",
       "source": "dsp-workspace.js",
       "kind": "interactive"
+    },
+    {
+      "id": "queue-list",
+      "source": "index.html",
+      "kind": "interactive"
     }
   ],
   "informational": [
@@ -605,5 +610,131 @@
     "vynamp-waveform-config-v1",
     "vynamp-waveform-style-v1",
     "vynamp-web-radios-v1"
-  ]
+  ],
+  "storage_contracts": {
+    "vynamp-advanced-eq-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"mode\":\"10\",\"enabled\":false,\"scope\":\"session\",\"device\":\"Perfil local\",\"modes\":{\"10\":{\"preamp\":0,\"gains\":[0,0,0,0,0,0,0,0,0,0],\"filters\":[]}},\"presets\":[],\"baseline\":{}}"
+    },
+    "vynamp-brand-settings-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"iconFamily\":\"documento\",\"colors\":{}}"
+    },
+    "vynamp-boot-background": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-dsp-presets-v1": {
+      "type": "array",
+      "default": "[]"
+    },
+    "vynamp-dsp-ui-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"selected\":\"compressor\",\"macro\":25,\"master\":false,\"side\":\"A\",\"disc\":1,\"wear\":{},\"modules\":{}}"
+    },
+    "vynamp-favorites-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"keys\":[]}"
+    },
+    "vynamp-faithful-layout-v1": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-faithful-layout-v2": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-graph-before-dsp36-v1": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-graph-before-shared-eq-v1": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-modular-graph-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"nodes\":[],\"edges\":[],\"settings\":{\"enabled\":false}}"
+    },
+    "vynamp-modular-graph-views-v1": {
+      "type": "object",
+      "default": "{}"
+    },
+    "vynamp-inline-lyrics-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"enabled\":true,\"instrumental\":[]}"
+    },
+    "vynamp-instrument-finish-v1": {
+      "type": "string",
+      "default": "integrated"
+    },
+    "vynamp-meter-before-curation-v1": {
+      "type": "string",
+      "default": "absent"
+    },
+    "vynamp-neon-colours-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"themes\":{}}"
+    },
+    "vynamp-playlists-v1": {
+      "type": "array",
+      "default": "[]"
+    },
+    "vynamp-properties-window37": {
+      "type": "object",
+      "default": "{\"width\":320,\"floating\":false,\"x\":0,\"y\":160,\"height\":580}"
+    },
+    "vynamp-radio-catalog-cache-v1": {
+      "type": "object",
+      "default": "{}"
+    },
+    "vynamp-radio-catalog-url-v1": {
+      "type": "string",
+      "default": "empty string"
+    },
+    "vynamp-reference-settings": {
+      "type": "object",
+      "default": "{\"theme\":0,\"meter\":0,\"volume\":0,\"meterOff\":false,\"density\":\"comfortable\",\"fontScale\":100,\"touch\":false,\"reducedMotion\":false,\"fps\":30,\"eqEnabled\":false,\"eqBands\":[0,0,0,0,0,0,0,0,0,0],\"eqPreamp\":0}"
+    },
+    "vynamp-restore-compare-v1": {
+      "type": "object",
+      "default": "{\"mode\":\"off\",\"split\":0.5}"
+    },
+    "vynamp-restore-guide-v1": {
+      "type": "string",
+      "default": "false"
+    },
+    "vynamp-restore-prefs-v1": {
+      "type": "object",
+      "default": "{\"dc\":false,\"hum\":0,\"gate\":false,\"threshold\":-45,\"click\":false,\"clickThreshold\":0.2}"
+    },
+    "vynamp-restore-presets-v1": {
+      "type": "array",
+      "default": "[]"
+    },
+    "vynamp-restore-projects-v1": {
+      "type": "object",
+      "default": "{}"
+    },
+    "vynamp-visualizer-favorites-v1": {
+      "type": "object",
+      "default": "{\"meters\":[],\"waves\":[]}"
+    },
+    "vynamp-vinyl-history37": {
+      "type": "object",
+      "default": "{}"
+    },
+    "vynamp-waveform-config-v1": {
+      "type": "object",
+      "default": "{\"original\":{\"waveColor\":\"inherit\"},\"pulse\":{\"amplitude\":22,\"samples\":256},\"bars-pulse\":{\"bars\":128,\"gain\":1,\"smoothing\":0.3}}"
+    },
+    "vynamp-waveform-style-v1": {
+      "type": "string",
+      "default": "original"
+    },
+    "vynamp-web-radios-v1": {
+      "type": "array",
+      "default": "[]"
+    }
+  }
 }

@@ -30,7 +30,11 @@ fn script_table_rows_are_well_formed() {
     let inv = json("docs/e02-14/inventario.json");
     let text = doc("docs/e02-14/roteiros-interacao.md");
     let lines: Vec<&str> = text.lines().collect();
-    let rows: Vec<&str> = lines.iter().copied().filter(|l| l.starts_with("| ")).collect();
+    let rows: Vec<&str> = lines
+        .iter()
+        .copied()
+        .filter(|l| l.starts_with("| "))
+        .collect();
     for c in inv["controls"].as_array().unwrap() {
         let id = c["id"].as_str().unwrap();
         let row = rows.iter().find(|l| cells(l).first() == Some(&id));
@@ -202,9 +206,7 @@ fn actions_match_independent_listener_fixture() {
             "action {id} must state concrete observable: {observable}"
         );
         // Exact ID column match in the actions table.
-        let row = lines
-            .iter()
-            .find(|l| cells(l).first() == Some(&id));
+        let row = lines.iter().find(|l| cells(l).first() == Some(&id));
         let row = row.unwrap_or_else(|| panic!("action {id} missing exact table row"));
         let v = cells(row);
         assert_eq!(v.len(), 5, "action {id} row must have 5 cells");
