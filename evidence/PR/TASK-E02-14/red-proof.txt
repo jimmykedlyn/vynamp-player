@@ -1,0 +1,53 @@
+TASK-E02-14 red proof — 2026-12-16T13:13:09Z
+command: cargo test --test e02_14
+
+   Compiling vynamp_player v0.1.0 (D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.21s
+     Running tests\e02_14.rs (target\debug\deps\e02_14-0175381868e25e97.exe)
+
+running 2 tests
+test every_storage_key_has_preference_schema ... FAILED
+test every_mvp_control_and_action_has_three_interaction_scripts ... FAILED
+
+failures:
+
+---- every_storage_key_has_preference_schema stdout ----
+
+thread 'every_storage_key_has_preference_schema' (27976) panicked at tests\e02_14.rs:10:9:
+inventory file D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14\docs/e02-14/inventario.json must be readable: O sistema não pode encontrar o caminho especificado. (os error 3)
+
+---- every_mvp_control_and_action_has_three_interaction_scripts stdout ----
+
+thread 'every_mvp_control_and_action_has_three_interaction_scripts' (27660) panicked at tests\e02_14.rs:10:9:
+inventory file D:\Projects\vynamp\apps\player\.worktrees\claude\task-e02-14\docs/e02-14/inventario.json must be readable: O sistema não pode encontrar o caminho especificado. (os error 3)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_mvp_control_and_action_has_three_interaction_scripts
+    every_storage_key_has_preference_schema
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test e02_14`
+
+=== Fix round 1 (achados 7-9): testes reforçados, vermelho contra docs antigos ===
+comando: cargo test --test e02_14
+- actions_are_independent_and_covered ... FAILED (tests/e02_14.rs:57: ação sem "source" no inventário antigo; também não exige 5 células/4 células preenchidas)
+- every_interactive_control_has_complete_script ... ok contra docs antigos só porque linhas antigas têm 5 células preenchidas; com docs reescritos passará a exigir roteiro real por controle
+- every_storage_key_has_four_field_schema ... ok contra docs antigos (linhas tinham 4 células); novo teste valida por chave do inventário
+prova de que o critério novo reprova o conteúdo antigo: inventário antigo não tinha campo "source" nem relação ação->controle (falha em :57); ao reescrever o inventário com listeners reais os testes 7-8 passam a validar célula a célula.
+
+=== Fix round 2 (achados 3-9): testes endurecidos com validação de conteúdo, vermelho contra docs da rodada 1 ===
+comando: cargo test --test e02_14
+- every_interactive_control_has_concrete_script ... FAILED (tests/e02_14.rs:113: roteiro genérico "estado/valor nativo do controle é atualizado" e "semântica nativa" reprovados; exige navegação real e observável por coluna)
+- every_storage_key_schema_matches_consumer_contract ... FAILED (tests/e02_14.rs:132: inventário não declara contrato por chave; default "estado inicial do workspace" sem literal reprovado)
+- actions_match_independent_listener_fixture ... FAILED (tests/e02_14.rs:208: tabela de ações não cobre o fixture de listeners reais; linha por ID exato, não starts_with)
+- script_table_rows_are_well_formed ... ok (protege contra quebra estrutural de tabela, como a da rodada 1 em "Limitação")
+
+=== Fix round 3 (achados 3, 4, 5, 6, 8 e 9): testes endurecidos, vermelho contra docs da rodada 2 ===
+comando: cargo test --test e02_14
+- every_interactive_control_has_concrete_script ... FAILED (tests/e02_14.rs:119: main-menu-button ainda usa activate/estado genérico; exige ação concreta, identificador e valor observável)
+- every_storage_key_schema_matches_consumer_contract ... FAILED (tests/e02_14.rs:152: inventário ainda não possui marcador de migração por chave)
+- actions_match_independent_listener_fixture ... FAILED (tests/e02_14.rs:178: play-toggle ainda usa estado genérico sem observável delimitado por backticks)
+- script_table_rows_are_well_formed ... ok (a guarda estrutural detecta as duas tabelas e todas as linhas delimitadas)

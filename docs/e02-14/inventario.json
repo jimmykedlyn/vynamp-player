@@ -1,0 +1,771 @@
+{
+  "source_pin": "0d9860b901510021bcca4c31a25014373ea7c452",
+  "extraction": "Controles: tags button/input/select/a com id em mvp/index.html; informativos ficam separados. Ações: listeners onclick/onchange/oninput/keydown em player.js e módulos, conferidos por arquivo. Persistência: chamadas reais localStorage.getItem/setItem em mvp/index.html e mvp/*.js; IndexedDB, IDs DOM/SVG e identificadores de APIs foram excluídos.",
+  "controls": [
+    {
+      "id": "main-menu-button",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "theme",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "open",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "preferences",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "help",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "favorite",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "meter-options",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "meter-off",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "meter-stage",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "enlarge",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "play-all",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "search",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "sort",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "clear-queue",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "undo",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "previous",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "play",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "next",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "stop",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "seek",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "mute",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "volume",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "shuffle",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "repeat",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "eq-open",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "files",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "close-meter",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "close-preferences",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "density",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "font-scale",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "touch-mode",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "reduce-motion",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "meter-fps",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "preferences-meter",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "preferences-eq",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "restore-appearance",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "close-eq",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "eq-enabled",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "eq-reset",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "eq-preamp",
+      "source": "index.html",
+      "kind": "interactive"
+    },
+    {
+      "id": "library-filter-toggle",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "playlists-open",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "playlist-exit",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "selection-next",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "selection-queue",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "selection-save",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "selection-clear",
+      "source": "library-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "radio-add-form",
+      "source": "web-radios.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "radio-name",
+      "source": "web-radios.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "radio-url",
+      "source": "web-radios.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "radio-search",
+      "source": "web-radios.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "radio-catalog-url",
+      "source": "web-radios.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "folder-map",
+      "source": "folders.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "folder-picker",
+      "source": "folders.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "folder-search",
+      "source": "folders.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "folder-remove",
+      "source": "folders.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "folder-more",
+      "source": "folders.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "lyrics-menu-button",
+      "source": "lyrics.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "lyrics-import-inline",
+      "source": "lyrics.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "lyrics-full-close",
+      "source": "lyrics.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "dsp-enabled",
+      "source": "dsp-workspace.js",
+      "kind": "interactive"
+    },
+    {
+      "id": "queue-list",
+      "source": "index.html",
+      "kind": "interactive"
+    }
+  ],
+  "informational": [
+    {
+      "id": "title",
+      "source": "index.html"
+    },
+    {
+      "id": "artist",
+      "source": "index.html"
+    },
+    {
+      "id": "album",
+      "source": "index.html"
+    },
+    {
+      "id": "source",
+      "source": "index.html"
+    },
+    {
+      "id": "elapsed",
+      "source": "index.html"
+    },
+    {
+      "id": "duration",
+      "source": "index.html"
+    },
+    {
+      "id": "play-state",
+      "source": "index.html"
+    },
+    {
+      "id": "mode",
+      "source": "index.html"
+    },
+    {
+      "id": "collection-title",
+      "source": "index.html"
+    },
+    {
+      "id": "collection-count",
+      "source": "index.html"
+    },
+    {
+      "id": "result-count",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-count",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-title",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-duration",
+      "source": "index.html"
+    },
+    {
+      "id": "timeline-label",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-label",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-hint",
+      "source": "index.html"
+    },
+    {
+      "id": "feedback",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-status",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-title",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-title",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-library-count",
+      "source": "index.html"
+    },
+    {
+      "id": "browser-output",
+      "source": "index.html"
+    },
+    {
+      "id": "repeat-label",
+      "source": "index.html"
+    },
+    {
+      "id": "volume-value",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-preamp-value",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "help-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "wave",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-base",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-played",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-progress",
+      "source": "index.html"
+    }
+  ],
+  "actions": [
+    {
+      "id": "play",
+      "source": "player.js",
+      "control": "play"
+    },
+    {
+      "id": "stop",
+      "source": "player.js",
+      "control": "stop"
+    },
+    {
+      "id": "previous",
+      "source": "player.js",
+      "control": "previous"
+    },
+    {
+      "id": "next",
+      "source": "player.js",
+      "control": "next"
+    },
+    {
+      "id": "seek-input",
+      "source": "player.js",
+      "control": "seek"
+    },
+    {
+      "id": "volume-input",
+      "source": "player.js",
+      "control": "volume"
+    },
+    {
+      "id": "mute-toggle",
+      "source": "player.js",
+      "control": "mute"
+    },
+    {
+      "id": "shuffle-toggle",
+      "source": "player.js",
+      "control": "shuffle"
+    },
+    {
+      "id": "repeat-cycle",
+      "source": "player.js",
+      "control": "repeat"
+    },
+    {
+      "id": "favorite-toggle",
+      "source": "player.js",
+      "control": "favorite"
+    },
+    {
+      "id": "meter-step",
+      "source": "player.js",
+      "control": "meter-stage"
+    },
+    {
+      "id": "meter-menu-open",
+      "source": "player.js",
+      "control": "meter-options"
+    },
+    {
+      "id": "meter-menu-navigation",
+      "source": "player.js",
+      "control": "meter-options"
+    },
+    {
+      "id": "search-filter",
+      "source": "player.js",
+      "control": "search"
+    },
+    {
+      "id": "sort-change",
+      "source": "player.js",
+      "control": "sort"
+    },
+    {
+      "id": "open-files",
+      "source": "player.js",
+      "control": "open"
+    },
+    {
+      "id": "preferences-sections",
+      "source": "player.js",
+      "control": "preferences"
+    },
+    {
+      "id": "eq-toggle",
+      "source": "player.js",
+      "control": "eq-enabled"
+    },
+    {
+      "id": "eq-reset",
+      "source": "player.js",
+      "control": "eq-reset"
+    },
+    {
+      "id": "wave-style-menu",
+      "source": "waveform-styles.js",
+      "control": "seek"
+    },
+    {
+      "id": "queue-reorder",
+      "source": "library-workspace.js",
+      "control": "clear-queue"
+    },
+    {
+      "id": "playlist-save",
+      "source": "library-workspace.js",
+      "control": "playlists-open"
+    },
+    {
+      "id": "radio-play",
+      "source": "web-radios.js",
+      "control": "play"
+    },
+    {
+      "id": "folder-select",
+      "source": "folders.js",
+      "control": "folder-map"
+    },
+    {
+      "id": "lyrics-mode",
+      "source": "lyrics.js",
+      "control": "lyrics-menu-button"
+    }
+  ],
+  "storage_keys": [
+    "vynamp-advanced-eq-v1",
+    "vynamp-brand-settings-v1",
+    "vynamp-boot-background",
+    "vynamp-dsp-presets-v1",
+    "vynamp-dsp-ui-v1",
+    "vynamp-favorites-v1",
+    "vynamp-faithful-layout-v1",
+    "vynamp-faithful-layout-v2",
+    "vynamp-graph-before-dsp36-v1",
+    "vynamp-graph-before-shared-eq-v1",
+    "vynamp-modular-graph-v1",
+    "vynamp-modular-graph-views-v1",
+    "vynamp-inline-lyrics-v1",
+    "vynamp-instrument-finish-v1",
+    "vynamp-meter-before-curation-v1",
+    "vynamp-neon-colours-v1",
+    "vynamp-playlists-v1",
+    "vynamp-properties-window37",
+    "vynamp-radio-catalog-cache-v1",
+    "vynamp-radio-catalog-url-v1",
+    "vynamp-reference-settings",
+    "vynamp-restore-compare-v1",
+    "vynamp-restore-guide-v1",
+    "vynamp-restore-prefs-v1",
+    "vynamp-restore-presets-v1",
+    "vynamp-restore-projects-v1",
+    "vynamp-visualizer-favorites-v1",
+    "vynamp-vinyl-history37",
+    "vynamp-waveform-config-v1",
+    "vynamp-waveform-style-v1",
+    "vynamp-web-radios-v1"
+  ],
+  "storage_contracts": {
+    "vynamp-advanced-eq-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"mode\":\"10\",\"enabled\":false,\"scope\":\"session\",\"device\":\"Perfil local\",\"modes\":{\"10\":{\"preamp\":0,\"gains\":[0,0,0,0,0,0,0,0,0,0],\"filters\":[]}},\"presets\":[],\"baseline\":{}}",
+      "migration": "validar version=1"
+    },
+    "vynamp-brand-settings-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"iconFamily\":\"documento\",\"colors\":{}}",
+      "migration": "validar version=1"
+    },
+    "vynamp-boot-background": {
+      "type": "string",
+      "default": "absent",
+      "migration": "string CSS não vazia"
+    },
+    "vynamp-dsp-presets-v1": {
+      "type": "array",
+      "default": "[]",
+      "migration": "cada preset exige version=1, hash hexadecimal, id/name e graph válido"
+    },
+    "vynamp-dsp-ui-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"selected\":\"compressor\",\"macro\":25,\"master\":false,\"side\":\"A\",\"disc\":1,\"wear\":{},\"modules\":{}}",
+      "migration": "preservar version=1, selected do catálogo, macro 0..100, master boolean, side A/B, disc inteiro >=1, wear válido"
+    },
+    "vynamp-favorites-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"keys\":[]}",
+      "migration": "version=1 e keys strings <=3000"
+    },
+    "vynamp-faithful-layout-v1": {
+      "type": "string",
+      "default": "absent",
+      "migration": "se marcador existe e v2 ausente, gravar v2=1"
+    },
+    "vynamp-faithful-layout-v2": {
+      "type": "string",
+      "default": "absent",
+      "migration": "marcador 1 impede migração v1 repetida"
+    },
+    "vynamp-graph-before-dsp36-v1": {
+      "type": "string",
+      "default": "absent",
+      "migration": "snapshot string salvo uma vez quando gate/expander legado é detectado"
+    },
+    "vynamp-graph-before-shared-eq-v1": {
+      "type": "string",
+      "default": "absent",
+      "migration": "snapshot string salvo uma vez durante migração do EQ compartilhado"
+    },
+    "vynamp-modular-graph-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"nodes\":[],\"edges\":[],\"settings\":{\"enabled\":false}}",
+      "migration": "validar graph model"
+    },
+    "vynamp-modular-graph-views-v1": {
+      "type": "object",
+      "default": "{}",
+      "migration": "campos x,y,scale por narrow/wide"
+    },
+    "vynamp-inline-lyrics-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"enabled\":true,\"instrumental\":[]}",
+      "migration": "version=1"
+    },
+    "vynamp-instrument-finish-v1": {
+      "type": "string",
+      "default": "integrated",
+      "migration": "aceitar somente integrated, frameless, ultrafine, adaptive, recessed, original"
+    },
+    "vynamp-meter-before-curation-v1": {
+      "type": "string",
+      "default": "absent",
+      "migration": "salvar somente o arquivo anterior quando meter escolhido sai do catálogo"
+    },
+    "vynamp-neon-colours-v1": {
+      "type": "object",
+      "default": "{\"version\":1,\"themes\":{}}",
+      "migration": "version=1"
+    },
+    "vynamp-playlists-v1": {
+      "type": "array",
+      "default": "[]",
+      "migration": "cada item id/name/entries"
+    },
+    "vynamp-properties-window37": {
+      "type": "object",
+      "default": "{\"width\":320,\"floating\":false,\"x\":0,\"y\":160,\"height\":580}",
+      "migration": "width/x/y/height números finitos e floating boolean"
+    },
+    "vynamp-radio-catalog-cache-v1": {
+      "type": "object",
+      "default": "{}",
+      "migration": "objeto URL-> {version:1,stations}"
+    },
+    "vynamp-radio-catalog-url-v1": {
+      "type": "string",
+      "default": "empty string",
+      "migration": "aceitar somente URL http/https sem credenciais"
+    },
+    "vynamp-reference-settings": {
+      "type": "object",
+      "default": "{\"theme\":0,\"meter\":0,\"volume\":0,\"meterOff\":false,\"density\":\"comfortable\",\"fontScale\":100,\"touch\":false,\"reducedMotion\":false,\"fps\":30,\"eqEnabled\":false,\"eqBands\":[0,0,0,0,0,0,0,0,0,0],\"eqPreamp\":0}",
+      "migration": "theme 0..11, meter catálogo, volume 0..1"
+    },
+    "vynamp-restore-compare-v1": {
+      "type": "object",
+      "default": "{\"mode\":\"off\",\"split\":0.5}",
+      "migration": "mode via Compare.validMode"
+    },
+    "vynamp-restore-guide-v1": {
+      "type": "string",
+      "default": "false",
+      "migration": "somente string exatamente true habilita guia"
+    },
+    "vynamp-restore-prefs-v1": {
+      "type": "object",
+      "default": "{\"dc\":false,\"hum\":0,\"gate\":false,\"threshold\":-45,\"click\":false,\"clickThreshold\":0.2}",
+      "migration": "campos dc/hum/gate/threshold/click/clickThreshold"
+    },
+    "vynamp-restore-presets-v1": {
+      "type": "array",
+      "default": "[]",
+      "migration": "STORAGE_KEY em restore-presets.js"
+    },
+    "vynamp-restore-projects-v1": {
+      "type": "object",
+      "default": "{}",
+      "migration": "fingerprint->snapshot"
+    },
+    "vynamp-visualizer-favorites-v1": {
+      "type": "object",
+      "default": "{\"meters\":[],\"waves\":[]}",
+      "migration": "meters/waves arrays de strings"
+    },
+    "vynamp-vinyl-history37": {
+      "type": "object",
+      "default": "{}",
+      "migration": "faixa->seconds/plays/wear/side/disc"
+    },
+    "vynamp-waveform-config-v1": {
+      "type": "object",
+      "default": "{\"original\":{\"waveColor\":\"inherit\"},\"pulse\":{\"amplitude\":22,\"samples\":256},\"bars-pulse\":{\"bars\":128,\"gain\":1,\"smoothing\":0.3}}",
+      "migration": "objeto estilo->campos: original waveColor"
+    },
+    "vynamp-waveform-style-v1": {
+      "type": "string",
+      "default": "original",
+      "migration": "somente ids de modes"
+    },
+    "vynamp-web-radios-v1": {
+      "type": "array",
+      "default": "[]",
+      "migration": "array de stations validadas"
+    }
+  }
+}
