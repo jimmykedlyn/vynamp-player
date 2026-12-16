@@ -1,0 +1,757 @@
+{
+  "source_pin": "0d9860b901510021bcca4c31a25014373ea7c452",
+  "extraction": "grep ids in index.html and localStorage calls in mvp",
+  "controls": [
+    {
+      "id": "album",
+      "source": "index.html"
+    },
+    {
+      "id": "artist",
+      "source": "index.html"
+    },
+    {
+      "id": "audio",
+      "source": "index.html"
+    },
+    {
+      "id": "browser-output",
+      "source": "index.html"
+    },
+    {
+      "id": "clear-queue",
+      "source": "index.html"
+    },
+    {
+      "id": "close-eq",
+      "source": "index.html"
+    },
+    {
+      "id": "close-meter",
+      "source": "index.html"
+    },
+    {
+      "id": "close-preferences",
+      "source": "index.html"
+    },
+    {
+      "id": "collection-count",
+      "source": "index.html"
+    },
+    {
+      "id": "collection-title",
+      "source": "index.html"
+    },
+    {
+      "id": "current-queue",
+      "source": "index.html"
+    },
+    {
+      "id": "density",
+      "source": "index.html"
+    },
+    {
+      "id": "duration",
+      "source": "index.html"
+    },
+    {
+      "id": "elapsed",
+      "source": "index.html"
+    },
+    {
+      "id": "enlarge",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-badge",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-bands",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-curve",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-enabled",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-open",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-preamp",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-preamp-value",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-reset",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-response",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-status",
+      "source": "index.html"
+    },
+    {
+      "id": "eq-title",
+      "source": "index.html"
+    },
+    {
+      "id": "favorite",
+      "source": "index.html"
+    },
+    {
+      "id": "feedback",
+      "source": "index.html"
+    },
+    {
+      "id": "files",
+      "source": "index.html"
+    },
+    {
+      "id": "font-scale",
+      "source": "index.html"
+    },
+    {
+      "id": "help",
+      "source": "index.html"
+    },
+    {
+      "id": "help-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "large-meter",
+      "source": "index.html"
+    },
+    {
+      "id": "library",
+      "source": "index.html"
+    },
+    {
+      "id": "main-menu",
+      "source": "index.html"
+    },
+    {
+      "id": "main-menu-button",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-fps",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-hint",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-label",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-menu",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-off",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-options",
+      "source": "index.html"
+    },
+    {
+      "id": "meter-stage",
+      "source": "index.html"
+    },
+    {
+      "id": "mode",
+      "source": "index.html"
+    },
+    {
+      "id": "mute",
+      "source": "index.html"
+    },
+    {
+      "id": "next",
+      "source": "index.html"
+    },
+    {
+      "id": "open",
+      "source": "index.html"
+    },
+    {
+      "id": "play",
+      "source": "index.html"
+    },
+    {
+      "id": "play-all",
+      "source": "index.html"
+    },
+    {
+      "id": "play-state",
+      "source": "index.html"
+    },
+    {
+      "id": "played",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-content",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-dialog",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-eq",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-library-count",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-meter",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-nav",
+      "source": "index.html"
+    },
+    {
+      "id": "preferences-title",
+      "source": "index.html"
+    },
+    {
+      "id": "previous",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-count",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-duration",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-list",
+      "source": "index.html"
+    },
+    {
+      "id": "queue-title",
+      "source": "index.html"
+    },
+    {
+      "id": "reduce-motion",
+      "source": "index.html"
+    },
+    {
+      "id": "repeat",
+      "source": "index.html"
+    },
+    {
+      "id": "repeat-label",
+      "source": "index.html"
+    },
+    {
+      "id": "restore-appearance",
+      "source": "index.html"
+    },
+    {
+      "id": "result-count",
+      "source": "index.html"
+    },
+    {
+      "id": "search",
+      "source": "index.html"
+    },
+    {
+      "id": "seek",
+      "source": "index.html"
+    },
+    {
+      "id": "shuffle",
+      "source": "index.html"
+    },
+    {
+      "id": "sort",
+      "source": "index.html"
+    },
+    {
+      "id": "source",
+      "source": "index.html"
+    },
+    {
+      "id": "stop",
+      "source": "index.html"
+    },
+    {
+      "id": "theme",
+      "source": "index.html"
+    },
+    {
+      "id": "timeline-label",
+      "source": "index.html"
+    },
+    {
+      "id": "title",
+      "source": "index.html"
+    },
+    {
+      "id": "touch-mode",
+      "source": "index.html"
+    },
+    {
+      "id": "undo",
+      "source": "index.html"
+    },
+    {
+      "id": "volume",
+      "source": "index.html"
+    },
+    {
+      "id": "volume-value",
+      "source": "index.html"
+    },
+    {
+      "id": "wave",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-base",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-played",
+      "source": "index.html"
+    },
+    {
+      "id": "wave-progress",
+      "source": "index.html"
+    }
+  ],
+  "actions": [
+    {
+      "id": "album",
+      "control": "album"
+    },
+    {
+      "id": "artist",
+      "control": "artist"
+    },
+    {
+      "id": "audio",
+      "control": "audio"
+    },
+    {
+      "id": "browser-output",
+      "control": "browser-output"
+    },
+    {
+      "id": "clear-queue",
+      "control": "clear-queue"
+    },
+    {
+      "id": "close-eq",
+      "control": "close-eq"
+    },
+    {
+      "id": "close-meter",
+      "control": "close-meter"
+    },
+    {
+      "id": "close-preferences",
+      "control": "close-preferences"
+    },
+    {
+      "id": "collection-count",
+      "control": "collection-count"
+    },
+    {
+      "id": "collection-title",
+      "control": "collection-title"
+    },
+    {
+      "id": "current-queue",
+      "control": "current-queue"
+    },
+    {
+      "id": "density",
+      "control": "density"
+    },
+    {
+      "id": "duration",
+      "control": "duration"
+    },
+    {
+      "id": "elapsed",
+      "control": "elapsed"
+    },
+    {
+      "id": "enlarge",
+      "control": "enlarge"
+    },
+    {
+      "id": "eq-badge",
+      "control": "eq-badge"
+    },
+    {
+      "id": "eq-bands",
+      "control": "eq-bands"
+    },
+    {
+      "id": "eq-curve",
+      "control": "eq-curve"
+    },
+    {
+      "id": "eq-dialog",
+      "control": "eq-dialog"
+    },
+    {
+      "id": "eq-enabled",
+      "control": "eq-enabled"
+    },
+    {
+      "id": "eq-open",
+      "control": "eq-open"
+    },
+    {
+      "id": "eq-preamp",
+      "control": "eq-preamp"
+    },
+    {
+      "id": "eq-preamp-value",
+      "control": "eq-preamp-value"
+    },
+    {
+      "id": "eq-reset",
+      "control": "eq-reset"
+    },
+    {
+      "id": "eq-response",
+      "control": "eq-response"
+    },
+    {
+      "id": "eq-status",
+      "control": "eq-status"
+    },
+    {
+      "id": "eq-title",
+      "control": "eq-title"
+    },
+    {
+      "id": "favorite",
+      "control": "favorite"
+    },
+    {
+      "id": "feedback",
+      "control": "feedback"
+    },
+    {
+      "id": "files",
+      "control": "files"
+    },
+    {
+      "id": "font-scale",
+      "control": "font-scale"
+    },
+    {
+      "id": "help",
+      "control": "help"
+    },
+    {
+      "id": "help-dialog",
+      "control": "help-dialog"
+    },
+    {
+      "id": "large-meter",
+      "control": "large-meter"
+    },
+    {
+      "id": "library",
+      "control": "library"
+    },
+    {
+      "id": "main-menu",
+      "control": "main-menu"
+    },
+    {
+      "id": "main-menu-button",
+      "control": "main-menu-button"
+    },
+    {
+      "id": "meter-dialog",
+      "control": "meter-dialog"
+    },
+    {
+      "id": "meter-fps",
+      "control": "meter-fps"
+    },
+    {
+      "id": "meter-hint",
+      "control": "meter-hint"
+    },
+    {
+      "id": "meter-label",
+      "control": "meter-label"
+    },
+    {
+      "id": "meter-menu",
+      "control": "meter-menu"
+    },
+    {
+      "id": "meter-off",
+      "control": "meter-off"
+    },
+    {
+      "id": "meter-options",
+      "control": "meter-options"
+    },
+    {
+      "id": "meter-stage",
+      "control": "meter-stage"
+    },
+    {
+      "id": "mode",
+      "control": "mode"
+    },
+    {
+      "id": "mute",
+      "control": "mute"
+    },
+    {
+      "id": "next",
+      "control": "next"
+    },
+    {
+      "id": "open",
+      "control": "open"
+    },
+    {
+      "id": "play",
+      "control": "play"
+    },
+    {
+      "id": "play-all",
+      "control": "play-all"
+    },
+    {
+      "id": "play-state",
+      "control": "play-state"
+    },
+    {
+      "id": "played",
+      "control": "played"
+    },
+    {
+      "id": "preferences",
+      "control": "preferences"
+    },
+    {
+      "id": "preferences-content",
+      "control": "preferences-content"
+    },
+    {
+      "id": "preferences-dialog",
+      "control": "preferences-dialog"
+    },
+    {
+      "id": "preferences-eq",
+      "control": "preferences-eq"
+    },
+    {
+      "id": "preferences-library-count",
+      "control": "preferences-library-count"
+    },
+    {
+      "id": "preferences-meter",
+      "control": "preferences-meter"
+    },
+    {
+      "id": "preferences-nav",
+      "control": "preferences-nav"
+    },
+    {
+      "id": "preferences-title",
+      "control": "preferences-title"
+    },
+    {
+      "id": "previous",
+      "control": "previous"
+    },
+    {
+      "id": "queue-count",
+      "control": "queue-count"
+    },
+    {
+      "id": "queue-duration",
+      "control": "queue-duration"
+    },
+    {
+      "id": "queue-list",
+      "control": "queue-list"
+    },
+    {
+      "id": "queue-title",
+      "control": "queue-title"
+    },
+    {
+      "id": "reduce-motion",
+      "control": "reduce-motion"
+    },
+    {
+      "id": "repeat",
+      "control": "repeat"
+    },
+    {
+      "id": "repeat-label",
+      "control": "repeat-label"
+    },
+    {
+      "id": "restore-appearance",
+      "control": "restore-appearance"
+    },
+    {
+      "id": "result-count",
+      "control": "result-count"
+    },
+    {
+      "id": "search",
+      "control": "search"
+    },
+    {
+      "id": "seek",
+      "control": "seek"
+    },
+    {
+      "id": "shuffle",
+      "control": "shuffle"
+    },
+    {
+      "id": "sort",
+      "control": "sort"
+    },
+    {
+      "id": "source",
+      "control": "source"
+    },
+    {
+      "id": "stop",
+      "control": "stop"
+    },
+    {
+      "id": "theme",
+      "control": "theme"
+    },
+    {
+      "id": "timeline-label",
+      "control": "timeline-label"
+    },
+    {
+      "id": "title",
+      "control": "title"
+    },
+    {
+      "id": "touch-mode",
+      "control": "touch-mode"
+    },
+    {
+      "id": "undo",
+      "control": "undo"
+    },
+    {
+      "id": "volume",
+      "control": "volume"
+    },
+    {
+      "id": "volume-value",
+      "control": "volume-value"
+    },
+    {
+      "id": "wave",
+      "control": "wave"
+    },
+    {
+      "id": "wave-base",
+      "control": "wave-base"
+    },
+    {
+      "id": "wave-played",
+      "control": "wave-played"
+    },
+    {
+      "id": "wave-progress",
+      "control": "wave-progress"
+    }
+  ],
+  "storage_keys": [
+    "vynamp-boot-background",
+    "vynamp-faithful-layout-v1",
+    "vynamp-faithful-layout-v2",
+    "vynamp-favorites-v1",
+    "vynamp-graph-before-dsp36-v1",
+    "vynamp-graph-before-shared-eq-v1",
+    "vynamp-meter-before-curation-v1",
+    "vynamp-properties-window37",
+    "vynamp-radio-catalog-cache-v1",
+    "vynamp-radio-catalog-url-v1",
+    "vynamp-reference-settings",
+    "vynamp-restore-projects-v1",
+    "vynamp-restore-presets-v1",
+    "vynamp-restore-prefs-v1",
+    "vynamp-restore-guide-v1",
+    "vynamp-restore-compare-v1",
+    "vynamp-web-radios-v1",
+    "vynamp-waveform-style-v1",
+    "vynamp-waveform-config-v1",
+    "vynamp-wave-spectrum33",
+    "vynamp-wave-prisma31",
+    "vynamp-wave-creative33",
+    "vynamp-wave-aurora31",
+    "vynamp-visualizer-favorites-v1",
+    "vynamp-vinyl-history37",
+    "vynamp-playlists-v1",
+    "vynamp-neon-colours-v1",
+    "vynamp-modular-graph-views-v1",
+    "vynamp-modular-graph-v1",
+    "vynamp-library",
+    "vynamp-instrument-finish-v1",
+    "vynamp-inline-lyrics-v1",
+    "vynamp-folders-v1",
+    "vynamp-folder-mappings-v1",
+    "vynamp-dsp-ui-v1",
+    "vynamp-dsp-presets-v1",
+    "vynamp-dsp-irs-v1",
+    "vynamp-brand-settings-v1",
+    "vynamp-brand-symbol",
+    "vynamp-brand-lockup",
+    "vynamp-advanced-eq-v1",
+    "vynamp-advanced37",
+    "vynamp-dynamics36"
+  ]
+}
