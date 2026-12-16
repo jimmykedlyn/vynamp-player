@@ -37,3 +37,10 @@ comando: cargo test --test e02_14
 - every_interactive_control_has_complete_script ... ok contra docs antigos só porque linhas antigas têm 5 células preenchidas; com docs reescritos passará a exigir roteiro real por controle
 - every_storage_key_has_four_field_schema ... ok contra docs antigos (linhas tinham 4 células); novo teste valida por chave do inventário
 prova de que o critério novo reprova o conteúdo antigo: inventário antigo não tinha campo "source" nem relação ação->controle (falha em :57); ao reescrever o inventário com listeners reais os testes 7-8 passam a validar célula a célula.
+
+=== Fix round 2 (achados 3-9): testes endurecidos com validação de conteúdo, vermelho contra docs da rodada 1 ===
+comando: cargo test --test e02_14
+- every_interactive_control_has_concrete_script ... FAILED (tests/e02_14.rs:113: roteiro genérico "estado/valor nativo do controle é atualizado" e "semântica nativa" reprovados; exige navegação real e observável por coluna)
+- every_storage_key_schema_matches_consumer_contract ... FAILED (tests/e02_14.rs:132: inventário não declara contrato por chave; default "estado inicial do workspace" sem literal reprovado)
+- actions_match_independent_listener_fixture ... FAILED (tests/e02_14.rs:208: tabela de ações não cobre o fixture de listeners reais; linha por ID exato, não starts_with)
+- script_table_rows_are_well_formed ... ok (protege contra quebra estrutural de tabela, como a da rodada 1 em "Limitação")
