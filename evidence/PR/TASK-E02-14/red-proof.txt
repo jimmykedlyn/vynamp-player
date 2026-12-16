@@ -30,3 +30,10 @@ failures:
 test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 error: test failed, to rerun pass `--test e02_14`
+
+=== Fix round 1 (achados 7-9): testes reforçados, vermelho contra docs antigos ===
+comando: cargo test --test e02_14
+- actions_are_independent_and_covered ... FAILED (tests/e02_14.rs:57: ação sem "source" no inventário antigo; também não exige 5 células/4 células preenchidas)
+- every_interactive_control_has_complete_script ... ok contra docs antigos só porque linhas antigas têm 5 células preenchidas; com docs reescritos passará a exigir roteiro real por controle
+- every_storage_key_has_four_field_schema ... ok contra docs antigos (linhas tinham 4 células); novo teste valida por chave do inventário
+prova de que o critério novo reprova o conteúdo antigo: inventário antigo não tinha campo "source" nem relação ação->controle (falha em :57); ao reescrever o inventário com listeners reais os testes 7-8 passam a validar célula a célula.
